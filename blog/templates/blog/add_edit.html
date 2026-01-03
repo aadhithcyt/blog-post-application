@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+{% block title %}Add / Edit Blog{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:600px;">
+    <div class="p-4 bg-white rounded shadow">
+        <h2 class="mb-4">Add / Edit Blog Post</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

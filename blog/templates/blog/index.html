@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+{% block title %}Home | My Blog{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Blog Posts</h2>
+    <a href="{% url 'add' %}" class="btn btn-primary">➕ Add New Blog Post</a>
+</div>
+
+<div class="row">
+    {% for blog in blogs %}
+    <div class="col-md-6 col-lg-4">
+        <div class="blog-card">
+            {% if blog.image %}
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+            {% endif %}
+            <div class="p-3">
+                <h4>{{ blog.title }}</h4>
+                <p><strong>Author:</strong> {{ blog.author }}</p>
+                <p><small>Created: {{ blog.created_date|date:"M d, Y" }}</small></p>
+                <a href="{% url 'view' blog.pk %}" class="btn btn-outline-primary btn-sm">View</a>
+                <a href="{% url 'edit' blog.pk %}" class="btn btn-outline-warning btn-sm">Edit</a>
+                <a href="{% url 'delete' blog.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center mt-5">No blog posts available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Environment file
+.env
+
+# Python compiled files
+*.pyc
+
+# Python cache folders
+__pycache__/
+
+# SQLite database
+db.sqlite3
+
+# Django static files folder
+/staticfiles/

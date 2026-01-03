@@ -1,0 +1,231 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+    body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: #f0f4f8;
+    position: relative;
+    min-height: 100vh;
+    transition: background 0.5s, color 0.5s;
+}
+
+/* Animated floating blobs in the background */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.7;
+    animation: float 15s infinite alternate;
+}
+
+body::before {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    top: -100px;
+    left: -150px;
+}
+
+body::after {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    bottom: -150px;
+    right: -100px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(-50px) translateX(30px) rotate(45deg); }
+    100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+
+    .navbar {
+        background: #0f172a;
+    }
+    .navbar a {
+        color: #fff !important;
+        font-weight: 600;
+    }
+
+    .hero {
+    background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+    background-size: cover;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.7);
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(15,23,42,0.4);
+    z-index: -1;
+    border-radius: 0 0 50% 50%;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 20s infinite alternate;
+}
+.shape1 { width: 300px; height: 300px; background: #6a11cb; top: 100px; left: -50px; }
+.shape2 { width: 200px; height: 200px; background: #ff758c; bottom: 50px; right: -30px; }
+
+
+    .blog-container {
+        max-width: 1200px;
+        margin: 50px auto;
+    }
+
+    .blog-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s;
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    .blog-card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .blog-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    .blog-card img {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        max-height: 200px;
+        object-fit: cover;
+        width: 100%;
+    }
+    .blog-card h4 {
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .blog-card p {
+        font-size: 0.9rem;
+        color: #334155;
+    }
+
+    .btn-primary, .btn-outline-primary {
+        border-radius: 50px;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Dark theme */
+    body.dark-mode {
+        background: #1e293b;
+        color: #f8fafc;
+    }
+    body.dark-mode .blog-card {
+        background: #334155;
+        color: #f8fafc;
+    }
+    body.dark-mode .navbar {
+        background: #1e293b;
+    }
+    .theme-toggle {
+        cursor: pointer;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(30px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-5">
+    <a class="navbar-brand" href="{% url 'index' %}">My Blog</a>
+    <div class="ms-auto">
+        <span class="theme-toggle btn btn-outline-light btn-sm">Toggle Theme</span>
+    </div>
+</nav>
+
+<!-- Hero Banner -->
+<div class="hero">
+    Welcome to My Blog
+</div>
+
+<div class="blog-container">
+    {% block content %}{% endblock %}
+</div>
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Theme Toggle JS -->
+<script>
+    // Theme Toggle
+    const toggle = document.querySelector('.theme-toggle');
+    toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+
+    // Scroll animation for blog cards
+    const cards = document.querySelectorAll('.blog-card');
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('show');
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    cards.forEach(card => {
+        observer.observe(card);
+    });
+</script>
+
+
+</body>
+</html>
